@@ -1,0 +1,29 @@
+[package]
+name = "bolt-gds"
+description = "NVIDIA GPUDirect Storage (libcufile) wrapper, CUDA-Oxide async read guard, and Parquet page decoding for Craton Bolt Enterprise"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+homepage.workspace = true
+repository.workspace = true
+readme = "../../README.md"
+license-file = "../../LICENSE"
+keywords = ["gpu", "gpudirect", "storage", "parquet", "nvme"]
+categories = ["database-implementations", "hardware-support"]
+publish = false
+
+[features]
+default = ["cuda-stub"]
+cuda-stub = ["bolt-core-spi/cuda-stub"]
+
+[dependencies]
+bolt-core-spi.workspace = true
+async-trait.workspace = true
+tokio.workspace = true
+tracing.workspace = true
+
+[dev-dependencies]
+proptest.workspace = true
+tempfile.workspace = true
+trybuild.workspace = true

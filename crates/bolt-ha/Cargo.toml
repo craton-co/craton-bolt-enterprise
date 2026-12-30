@@ -1,0 +1,31 @@
+[package]
+name = "bolt-ha"
+description = "High-availability Raft control plane, GPU health watchdog, and lineage recovery for Craton Bolt Enterprise"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+homepage.workspace = true
+repository.workspace = true
+readme = "../../README.md"
+license-file = "../../LICENSE"
+keywords = ["raft", "ha", "gpu", "watchdog", "recovery"]
+categories = ["database-implementations", "concurrency"]
+publish = false
+
+[features]
+default = ["cuda-stub"]
+# Kept for workspace-wide `--features cuda-stub` parity.
+cuda-stub = ["bolt-core-spi/cuda-stub"]
+
+[dependencies]
+async-trait.workspace = true
+bolt-core-spi.workspace = true
+crc32fast.workspace = true
+parking_lot.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+tracing.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true

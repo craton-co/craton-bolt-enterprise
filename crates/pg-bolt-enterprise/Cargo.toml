@@ -1,0 +1,30 @@
+[package]
+name = "pg-bolt-enterprise"
+description = "Enterprise PostgreSQL GPU acceleration: multi-GPU sharding, WAL delta sync, per-role VRAM quotas, and sidecar warm-up"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+homepage.workspace = true
+repository.workspace = true
+readme = "../../README.md"
+license-file = "../../LICENSE"
+keywords = ["postgresql", "gpu", "wal", "sharding", "sql"]
+categories = ["database-implementations"]
+publish = false
+
+[features]
+default = ["cuda-stub"]
+cuda-stub = ["bolt-core-spi/cuda-stub"]
+
+[dependencies]
+bolt-core-spi.workspace = true
+parking_lot.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+sha2.workspace = true
+hex.workspace = true
+tracing.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true

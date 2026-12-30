@@ -1,0 +1,28 @@
+[package]
+name = "bolt-observability"
+description = "Enterprise GPU profiler, CUPTI activity tracking, OTLP/Prometheus/DogStatsD metrics, and PII-scrubbing diagnostic bundle collector for Craton Bolt Enterprise"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+homepage.workspace = true
+repository.workspace = true
+readme = "../../README.md"
+license-file = "../../LICENSE"
+keywords = ["observability", "profiler", "prometheus", "otlp", "gpu"]
+categories = ["development-tools::profiling", "database-implementations"]
+publish = false
+
+[features]
+default = ["cuda-stub"]
+cuda-stub = ["bolt-core-spi/cuda-stub"]
+
+[dependencies]
+bolt-core-spi.workspace = true
+parking_lot.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+tracing.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true

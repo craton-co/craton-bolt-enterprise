@@ -1,0 +1,14 @@
+# Normalize text files to LF so Windows contributors avoid CRLF diffs on
+# `cargo fmt --check` and `trybuild` `.stderr` snapshots.
+* text=auto eol=lf
+
+# Binary assets
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary
+*.pdf binary
+*.zip binary
+*.tar.gz binary
+*.parquet binary

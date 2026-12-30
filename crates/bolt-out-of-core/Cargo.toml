@@ -1,0 +1,36 @@
+[package]
+name = "bolt-out-of-core"
+description = "3-tier out-of-core VRAM spilling engine (VRAM, Pinned Host RAM, NVMe) for Craton Bolt Enterprise"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+homepage.workspace = true
+repository.workspace = true
+readme = "../../README.md"
+license-file = "../../LICENSE"
+keywords = ["gpu", "out-of-core", "spill", "nvme", "sql"]
+categories = ["database-implementations"]
+publish = false
+
+[features]
+default = ["cuda-stub"]
+cuda-stub = ["bolt-core-spi/cuda-stub"]
+linux-direct-io = []
+
+[dependencies]
+bolt-core-spi.workspace = true
+parking_lot.workspace = true
+serde.workspace = true
+tracing.workspace = true
+aes-gcm.workspace = true
+zeroize.workspace = true
+getrandom.workspace = true
+bytemuck.workspace = true
+
+[target.'cfg(target_os = "linux")'.dependencies]
+libc = "0.2"
+
+[dev-dependencies]
+tempfile.workspace = true
+proptest.workspace = true

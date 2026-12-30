@@ -1,0 +1,17 @@
+# Default code owner: Craton Software Company (https://craton.com.ar)
+* @craton-co/maintainers
+
+# Apache-2.0 open-core SPI boundary
+/crates/bolt-core-spi/ @craton-co/core-maintainers
+
+# Security, compliance, and licensing
+/crates/bolt-security/ @craton-co/security
+/crates/craton-operator/src/byoc.rs @craton-co/security
+/crates/bolt-observability/src/diag/ @craton-co/security
+/crates/bolt-enterprise-runtime/src/license.rs @craton-co/security
+/crates/craton-operator/src/scale_to_zero.rs @craton-co/security
+/SECURITY.md @craton-co/security
+/LICENSE @craton-co/maintainers
+/LICENSE-APACHE @craton-co/maintainers
+/LICENSE-COMMERCIAL.md @craton-co/maintainers
+/deny.toml @craton-co/security

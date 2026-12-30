@@ -1,0 +1,9 @@
+error[E0502]: cannot borrow `vec` as immutable because it is also borrowed as mutable
+ --> tests/ui/gpu_view_mut_alias.rs:8:13
+  |
+7 |     let w = vec.view_mut();
+  |             --- mutable borrow occurs here
+8 |     let r = vec.view();
+  |             ^^^ immutable borrow occurs here
+9 |     let _ = (w.len(), r.len());
+  |              - mutable borrow later used here

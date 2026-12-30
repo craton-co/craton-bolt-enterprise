@@ -1,0 +1,9 @@
+error[E0502]: cannot borrow `dst` as immutable because it is also borrowed as mutable
+  --> tests/ui/gds_read_guard_alias.rs:13:17
+   |
+12 |     let guard = gds_read_async(&gds, 0, dst.view_mut(), &stream).unwrap();
+   |                                         --- mutable borrow occurs here
+13 |     let _snap = dst.copy_to_vec();
+   |                 ^^^ immutable borrow occurs here
+14 |     let _ = guard.wait();
+   |             ----- mutable borrow later used here

@@ -1,0 +1,58 @@
+# deny.toml — cargo-deny policy for craton-bolt-enterprise
+#
+# Enforces clean dependency licensing (no AGPL-3.0-only leakage into BSL-1.1 or
+# Apache-2.0 crates), bans wildcards, and flags multiple dependency versions.
+
+[graph]
+all-features = true
+no-default-features = false
+exclude = []
+
+[licenses]
+version = 2
+allow = [
+    "Apache-2.0",
+    "MIT",
+    "BSD-3-Clause",
+    "Unicode-3.0",
+    "Zlib",
+]
+# Note: BUSL-1.1 (SPDX identifier for Business Source License 1.1) is used for
+# the workspace's own enterprise crates only; third-party dependencies are
+# restricted to the permissive allow-list above.
+# Expect harmless `warning[no-license-field]` notices for the 12 `publish = false`
+# enterprise crates because they set `license-file = "../../LICENSE"` instead of a
+# Cargo `license` SPDX expression (cargo-deny v2 has no per-crate suppression key).
+exceptions = [
+    { allow = ["BUSL-1.1"], name = "bolt-enterprise-runtime" },
+    { allow = ["BUSL-1.1"], name = "bolt-multi-gpu" },
+    { allow = ["BUSL-1.1"], name = "bolt-distributed" },
+    { allow = ["BUSL-1.1"], name = "bolt-shuffle-ucx" },
+    { allow = ["BUSL-1.1"], name = "bolt-out-of-core" },
+    { allow = ["BUSL-1.1"], name = "bolt-gds" },
+    { allow = ["BUSL-1.1"], name = "bolt-dist-cache" },
+    { allow = ["BUSL-1.1"], name = "pg-bolt-enterprise" },
+    { allow = ["BUSL-1.1"], name = "bolt-security" },
+    { allow = ["BUSL-1.1"], name = "bolt-ha" },
+    { allow = ["BUSL-1.1"], name = "bolt-observability" },
+    { allow = ["BUSL-1.1"], name = "craton-operator" },
+]
+# Custom Additional Use Grant in BSL 1.1 LICENSE scores 0.77 against SPDX BUSL-1.1 template.
+confidence-threshold = 0.75
+
+[bans]
+multiple-versions = "warn"
+wildcards = "deny"
+allow-wildcard-paths = true
+highlight = "all"
+deny = []
+skip = []
+skip-tree = []
+
+[advisories]
+version = 2
+unmaintained = "workspace"
+yanked = "warn"
+ignore = [
+    { id = "RUSTSEC-2026-0620", reason = "curve25519-dalek 4.1.3 AVX-512 bug only affects nightly builds with avx512ifma+avx512vl; CI and releases build on stable Rust" },
+]

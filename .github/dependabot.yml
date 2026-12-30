@@ -1,0 +1,29 @@
+version: 2
+updates:
+  - package-ecosystem: "cargo"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    open-pull-requests-limit: 5
+    labels:
+      - "dependencies"
+      - "rust"
+    groups:
+      rustcrypto:
+        patterns:
+          - "aes-gcm"
+          - "ed25519-dalek"
+          - "curve25519-dalek"
+          - "sha2"
+          - "hmac"
+          - "zeroize"
+          - "subtle"
+          - "getrandom"
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    open-pull-requests-limit: 5
+    labels:
+      - "dependencies"
+      - "ci"

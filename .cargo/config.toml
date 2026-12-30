@@ -1,0 +1,29 @@
+# Optional target-CPU compiler flags for Craton Bolt Enterprise.
+#
+# Portable defaults are kept active so distributable binaries and release
+# artifacts run on baseline x86-64 CPUs without SIGILL traps. Uncomment ONLY
+# ONE profile below when building for known target hardware, or pass
+# `RUSTFLAGS` per command instead of editing this file.
+
+# Single-host / source builds (enables AVX2, BMI2, FMA, AES-NI, CRC32, etc.
+# supported by the build machine's CPU; binaries are NOT portable across hosts):
+# [build]
+# rustflags = ["-C", "target-cpu=native"]
+
+# Fleet / cloud x86-64-v3 baseline (AVX2, BMI2, FMA; compatible with Intel
+# Haswell+ / AMD Zen+ servers and cloud instances):
+# [target.x86_64-unknown-linux-gnu]
+# rustflags = ["-C", "target-cpu=x86-64-v3"]
+# [target.x86_64-pc-windows-msvc]
+# rustflags = ["-C", "target-cpu=x86-64-v3"]
+#
+# Profile-Guided Optimization (PGO) for production release artifacts:
+#   1. RUSTFLAGS="-Cprofile-generate=/tmp/bolt-pgo" cargo build --release --locked
+#   2. Run representative workload (e.g. perf_suite or staging replay)
+#   3. llvm-profdata merge -o /tmp/bolt-pgo/merged.profdata /tmp/bolt-pgo
+#   4. RUSTFLAGS="-Cprofile-use=/tmp/bolt-pgo/merged.profdata -Ctarget-cpu=x86-64-v3" cargo build --release --locked
+#
+# Allocator note:
+#   For high-concurrency allocator-heavy deployments, consider opting into a
+#   global allocator (e.g. mimalloc/jemalloc) in your binary entrypoint crate
+#   rather than adding a hard workspace dependency to the library crates.

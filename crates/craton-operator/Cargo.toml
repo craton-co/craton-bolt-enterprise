@@ -1,0 +1,31 @@
+[package]
+name = "craton-operator"
+description = "Kubernetes Operator CRDs, scale-to-zero GPU gateway, BYOC heartbeat, and air-gapped offline license verification for Craton Bolt Enterprise"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+homepage.workspace = true
+repository.workspace = true
+readme = "../../README.md"
+license-file = "../../LICENSE"
+keywords = ["kubernetes", "operator", "crd", "gpu", "byoc"]
+categories = ["database-implementations", "config"]
+publish = false
+
+[features]
+default = ["cuda-stub"]
+cuda-stub = ["bolt-core-spi/cuda-stub"]
+
+[dependencies]
+bolt-core-spi.workspace = true
+parking_lot.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+sha2.workspace = true
+ed25519-dalek.workspace = true
+hex.workspace = true
+tracing.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true

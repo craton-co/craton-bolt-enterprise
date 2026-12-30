@@ -1,0 +1,29 @@
+[package]
+name = "bolt-core-spi"
+description = "Apache-2.0 Open-Core extension SPI and device-tagged CUDA-Oxide primitives for Craton Bolt"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+homepage.workspace = true
+repository.workspace = true
+readme = "README.md"
+license = "Apache-2.0"
+keywords = ["gpu", "cuda", "sql", "analytics", "spi"]
+categories = ["database-implementations", "hardware-support"]
+
+[features]
+default = ["cuda-stub"]
+cuda-stub = []
+
+[dependencies]
+thiserror.workspace = true
+parking_lot.workspace = true
+serde.workspace = true
+async-trait.workspace = true
+bytemuck.workspace = true
+sha2.workspace = true
+hex.workspace = true
+
+[dev-dependencies]
+trybuild.workspace = true

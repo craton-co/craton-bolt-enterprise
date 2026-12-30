@@ -1,0 +1,29 @@
+[package]
+name = "bolt-shuffle-ucx"
+description = "Zero-copy GPUDirect RDMA/UCX and NCCL shuffle transport for Craton Bolt Enterprise"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+homepage.workspace = true
+repository.workspace = true
+readme = "../../README.md"
+license-file = "../../LICENSE"
+keywords = ["gpu", "ucx", "rdma", "nccl", "shuffle"]
+categories = ["network-programming", "database-implementations"]
+publish = false
+
+[features]
+default = ["cuda-stub"]
+cuda-stub = ["bolt-core-spi/cuda-stub"]
+
+[dependencies]
+bolt-core-spi.workspace = true
+bytemuck.workspace = true
+parking_lot.workspace = true
+serde.workspace = true
+tracing.workspace = true
+
+[dev-dependencies]
+tokio.workspace = true
+trybuild.workspace = true

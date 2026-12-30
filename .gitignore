@@ -1,0 +1,21 @@
+# Build & test artifacts
+/target
+Cargo.lock.bak
+**/*.rs.bk
+*.profraw
+*.profdata
+
+# Local & internal-only docs (never committed to public git)
+/docs/internal/
+
+# IDE & OS files
+/.claude/
+/.idea/
+/.vscode/
+*.iml
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+.probe-logs/

@@ -1,0 +1,51 @@
+[package]
+name = "bolt-enterprise-runtime"
+description = "Top-level EnterpriseEngine assembly, runtime license verifier, and FIPS startup gate for Craton Bolt Enterprise"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+homepage.workspace = true
+repository.workspace = true
+readme = "../../README.md"
+license-file = "../../LICENSE"
+keywords = ["gpu", "sql", "lakehouse", "enterprise", "distributed"]
+categories = ["database-implementations"]
+publish = false
+
+[features]
+default = ["cuda-stub"]
+# Retained for workspace `--features cuda-stub` parity.
+cuda-stub = ["bolt-core-spi/cuda-stub"]
+fips = ["bolt-security/fips"]
+test-support = []
+
+[dependencies]
+bolt-core-spi.workspace = true
+bolt-multi-gpu.workspace = true
+bolt-out-of-core.workspace = true
+bolt-gds.workspace = true
+bolt-dist-cache.workspace = true
+bolt-shuffle-ucx.workspace = true
+bolt-distributed.workspace = true
+pg-bolt-enterprise.workspace = true
+bolt-security.workspace = true
+bolt-ha.workspace = true
+bolt-observability.workspace = true
+craton-operator.workspace = true
+parking_lot.workspace = true
+serde.workspace = true
+tokio.workspace = true
+tracing.workspace = true
+zeroize.workspace = true
+
+[dev-dependencies]
+async-trait.workspace = true
+bolt-enterprise-runtime = { path = ".", features = ["test-support"] }
+bytes.workspace = true
+serde_json.workspace = true
+tempfile.workspace = true
+
+[[bench]]
+name = "perf_suite"
+harness = false

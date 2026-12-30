@@ -1,0 +1,28 @@
+[package]
+name = "bolt-multi-gpu"
+description = "BSL-1.1 single-node multi-GPU topology, work-stealing morsel scheduler, and P2P operators for Craton Bolt Enterprise"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+homepage.workspace = true
+repository.workspace = true
+readme = "../../README.md"
+license-file = "../../LICENSE"
+keywords = ["gpu", "multi-gpu", "nvlink", "sql", "morsel"]
+categories = ["database-implementations", "concurrency"]
+publish = false
+
+[features]
+default = ["cuda-stub"]
+# Kept for workspace-wide `--features cuda-stub` parity.
+cuda-stub = ["bolt-core-spi/cuda-stub"]
+
+[dependencies]
+bolt-core-spi.workspace = true
+parking_lot.workspace = true
+serde.workspace = true
+tracing.workspace = true
+
+[dev-dependencies]
+proptest.workspace = true

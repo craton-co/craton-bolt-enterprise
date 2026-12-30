@@ -1,0 +1,74 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/bolt-core-spi",
+    "crates/bolt-enterprise-runtime",
+    "crates/bolt-multi-gpu",
+    "crates/bolt-out-of-core",
+    "crates/bolt-gds",
+    "crates/bolt-dist-cache",
+    "crates/bolt-shuffle-ucx",
+    "crates/bolt-distributed",
+    "crates/pg-bolt-enterprise",
+    "crates/bolt-security",
+    "crates/bolt-ha",
+    "crates/bolt-observability",
+    "crates/craton-operator",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.85"
+authors = ["Craton Software Company <enterprise@craton.com.ar>"]
+homepage = "https://craton.com.ar"
+repository = "https://github.com/craton-co/craton-bolt-enterprise"
+
+[workspace.dependencies]
+# Internal Apache-2.0 Core SPI (strict unidirectional Repo 1 <- Repo 2 boundary)
+bolt-core-spi = { version = "0.1.0", path = "crates/bolt-core-spi", default-features = false }
+
+# Internal Enterprise Crates (BSL-1.1)
+bolt-multi-gpu = { version = "0.1.0", path = "crates/bolt-multi-gpu" }
+bolt-distributed = { version = "0.1.0", path = "crates/bolt-distributed" }
+bolt-shuffle-ucx = { version = "0.1.0", path = "crates/bolt-shuffle-ucx" }
+bolt-out-of-core = { version = "0.1.0", path = "crates/bolt-out-of-core" }
+bolt-gds = { version = "0.1.0", path = "crates/bolt-gds" }
+bolt-dist-cache = { version = "0.1.0", path = "crates/bolt-dist-cache" }
+pg-bolt-enterprise = { version = "0.1.0", path = "crates/pg-bolt-enterprise" }
+bolt-security = { version = "0.1.0", path = "crates/bolt-security" }
+bolt-ha = { version = "0.1.0", path = "crates/bolt-ha" }
+bolt-observability = { version = "0.1.0", path = "crates/bolt-observability" }
+craton-operator = { version = "0.1.0", path = "crates/craton-operator" }
+
+# Core runtime & utilities (lean, pure-Rust, Windows-friendly)
+thiserror = "1"
+parking_lot = "0.12"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "sync", "time", "io-util", "net"] }
+async-trait = "0.1"
+bytes = "1"
+tracing = "0.1"
+base64 = "0.22"
+hex = "0.4"
+bytemuck = { version = "1", features = ["derive"] }
+crc32fast = "1"
+
+# Cryptography (pure Rust, FIPS-swappable boundary)
+sha2 = "0.10"
+hmac = "0.12"
+aes-gcm = { version = "0.10", features = ["zeroize"] }
+ed25519-dalek = { version = "2", default-features = false, features = ["fast", "zeroize"] }
+zeroize = { version = "1", features = ["derive"] }
+getrandom = "0.3"
+subtle = "2"
+
+# Dev / testing
+proptest = "1"
+trybuild = "1"
+tempfile = "3"
+
+[profile.release]
+lto = "fat"
+codegen-units = 1

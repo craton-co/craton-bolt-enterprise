@@ -1,0 +1,31 @@
+[package]
+name = "bolt-distributed"
+description = "Distributed coordinator, CBO, stage planner, and WFQ scheduler for Craton Bolt Enterprise"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+homepage.workspace = true
+repository.workspace = true
+readme = "../../README.md"
+license-file = "../../LICENSE"
+keywords = ["gpu", "distributed", "planner", "cbo", "scheduler"]
+categories = ["database-implementations"]
+publish = false
+
+[features]
+default = ["cuda-stub"]
+# Workspace parity feature flag for `--features cuda-stub` builds.
+cuda-stub = ["bolt-core-spi/cuda-stub"]
+
+[dependencies]
+bolt-core-spi.workspace = true
+parking_lot.workspace = true
+serde = { workspace = true, features = ["rc"] }
+serde_json = { workspace = true, features = ["unbounded_depth"] }
+sha2.workspace = true
+subtle.workspace = true
+tracing.workspace = true
+
+[dev-dependencies]
+proptest.workspace = true

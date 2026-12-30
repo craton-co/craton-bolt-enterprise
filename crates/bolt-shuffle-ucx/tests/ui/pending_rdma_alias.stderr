@@ -1,0 +1,9 @@
+error[E0502]: cannot borrow `vec` as mutable because it is also borrowed as immutable
+  --> tests/ui/pending_rdma_alias.rs:11:21
+   |
+10 |     let pending = PendingRdmaBorrow::new(vec.view(), event);
+   |                                          --- immutable borrow occurs here
+11 |     let _mut_view = vec.view_mut();
+   |                     ^^^^^^^^^^^^^^ mutable borrow occurs here
+12 |     let _ = pending.is_complete();
+   |             ------- immutable borrow later used here
